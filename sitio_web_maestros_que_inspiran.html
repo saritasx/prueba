@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maestros que inspiran</title>
+  <meta name="description" content="Proyecto de extensión: página web para reconocer y difundir la labor docente en Paraguay." />
+  <meta name="author" content="Equipo de Extensión" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0f172a;          /* slate-900 */
+      --panel: #111827;       /* gray-900 */
+      --card: #0b1220;        /* deep blue */
+      --text: #e5e7eb;        /* gray-200 */
+      --muted: #9ca3af;       /* gray-400 */
+      --primary: #22d3ee;     /* cyan-400 */
+      --accent: #a78bfa;      /* violet-400 */
+      --success: #34d399;     /* green-400 */
+      --warning: #f59e0b;     /* amber-500 */
+      --radius: 16px;
+      --shadow: 0 20px 50px rgba(0,0,0,.5);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(79,70,229,.15), transparent 60%),
+                  radial-gradient(1200px 600px at 110% 10%, rgba(34,211,238,.12), transparent 60%),
+                  var(--bg);
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(0deg, rgba(15,23,42,.65), rgba(15,23,42,.65));
+      border-bottom: 1px solid rgba(148,163,184,.15);
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .5px; }
+    .brand span.logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--primary)); box-shadow: var(--shadow); }
+    .brand strong { font-size: 18px; }
+    nav ul { display: flex; gap: 18px; list-style: none; padding: 0; margin: 0; }
+    nav a { color: var(--text); font-weight: 600; opacity: .9; }
+    nav a:hover { opacity: 1; }
+
+    .hero { padding: 72px 0 40px; text-align: center; }
+    .hero h1 { font-size: clamp(28px, 5vw, 44px); margin: 0 0 16px; line-height: 1.1; }
+    .hero p { margin: 0 auto; max-width: 760px; font-size: 18px; color: var(--muted); }
+    .cta {
+      margin-top: 26px; display: inline-flex; gap: 12px; flex-wrap: wrap;
+    }
+    .btn {
+      border: 0; cursor: pointer; padding: 12px 18px; border-radius: 999px; font-weight: 700; letter-spacing: .3px;
+      background: linear-gradient(135deg, var(--primary), var(--accent)); color: #0b1020; box-shadow: var(--shadow);
+    }
+    .btn.secondary { background: #0b1020; color: var(--text); border: 1px solid rgba(148,163,184,.2); }
+
+    section { padding: 56px 0; }
+    .grid { display: grid; gap: 20px; }
+    @media (min-width: 720px) { .grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 960px) { .grid.cols-4 { grid-template-columns: repeat(4, 1fr); } }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      border: 1px solid rgba(148,163,184,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card .body { padding: 18px; }
+    .muted { color: var(--muted); }
+
+    /* Profesor card */
+    .prof { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; padding: 16px; }
+    .prof + .prof { border-top: 1px dashed rgba(148,163,184,.15); }
+    .avatar { width: 72px; height: 72px; border-radius: 14px; background: #0b1220; display: grid; place-items: center; font-weight: 800; font-size: 22px; border: 1px solid rgba(148,163,184,.2); }
+    .tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .tag { padding: 4px 10px; border-radius: 999px; font-size: 12px; border: 1px solid rgba(148,163,184,.25); color: var(--muted); }
+
+    /* Search */
+    .toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 12px 0 20px; }
+    .input { background: #0b1020; color: var(--text); border: 1px solid rgba(148,163,184,.25); border-radius: 12px; padding: 12px 14px; width: 100%; max-width: 420px; }
+    .select { background: #0b1020; color: var(--text); border: 1px solid rgba(148,163,184,.25); border-radius: 12px; padding: 12px 14px; }
+
+    /* Layout helpers */
+    .split { display: grid; gap: 20px; }
+    @media (min-width: 900px) { .split { grid-template-columns: 2fr 1fr; } }
+
+    footer { border-top: 1px solid rgba(148,163,184,.15); padding: 28px 0; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="logo">🎓</span>
+        <strong>Maestros que inspiran</strong>
+      </div>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#docentes">Docentes</a></li>
+          <li><a href="#historias">Historias</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio" class="container">
+    <section class="hero">
+      <h1>Reconocemos a quienes forman el futuro</h1>
+      <p>Proyecto de extensión dedicado a visibilizar la vocación, trayectoria y aportes de docentes de Paraguay. Un espacio de respeto, gratitud y aprendizaje compartido.</p>
+      <div class="cta">
+        <a class="btn" href="#docentes">Ver docentes</a>
+        <a class="btn secondary" href="#sumate">Sumate al proyecto</a>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DOCENTES -->
+    <section id="docentes" aria-labelledby="h-docentes">
+      <h2 id="h-docentes">Docentes destacados</h2>
+      <p class="muted">Buscá por nombre, área o institución.</p>
+
+      <div class="toolbar">
+        <input id="q" class="input" type="search" placeholder="Buscar docentes… (ej.: Matemática, Historia, FCA)" aria-label="Buscar docentes" />
+        <select id="area" class="select" aria-label="Filtrar por área">
+          <option value="">Todas las áreas</option>
+          <option>Matemática</option>
+          <option>Lengua</option>
+          <option>Historia</option>
+          <option>Ciencias</option>
+          <option>Ingeniería Ambiental</option>
+        </select>
+      </div>
+
+      <div id="lista" class="card">
+        <!-- Render dinámico de docentes -->
+      </div>
+    </section>
+
+    <!-- SECCIÓN HISTORIAS / ENTREVISTAS -->
+    <section id="historias" aria-labelledby="h-historias">
+      <div class="split">
+        <div>
+          <h2 id="h-historias">Historias que inspiran</h2>
+          <div class="card">
+            <div class="body">
+              <h3>“La paciencia también enseña” — Prof. Marta Benítez</h3>
+              <p class="muted">Una conversación breve sobre vocación, constancia y el valor de escuchar.</p>
+              <p>“Cada clase es una oportunidad para formar criterio y carácter. No enseño solo contenidos: enseño hábitos de estudio, respeto y amor por el conocimiento”.</p>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <div class="body">
+              <h3>“Aprender haciendo” — Ing. Carlos Ocampos</h3>
+              <p>“Las prácticas en campo conectan teoría y realidad. Cuando un estudiante mide, observa y registra, entiende de verdad”.</p>
+            </div>
+          </div>
+        </div>
+        <aside>
+          <div class="card">
+            <div class="body">
+              <h3>Cómo participar</h3>
+              <ul>
+                <li>Proponé un/a docente para destacar</li>
+                <li>Enviá una foto y una reseña breve</li>
+                <li>Agendá una entrevista de 10 minutos</li>
+              </ul>
+              <p class="muted">Todo el contenido será revisado con enfoque respetuoso y educativo.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN RECURSOS -->
+    <section id="recursos" aria-labelledby="h-recursos">
+      <h2 id="h-recursos">Recursos</h2>
+      <div class="grid cols-3">
+        <article class="card">
+          <div class="body">
+            <h3>Guía de entrevistas</h3>
+            <p class="muted">Preguntas breves para conocer la vocación y el método de enseñanza.</p>
+            <ol>
+              <li>¿Qué lo/la motivó a enseñar?</li>
+              <li>¿Cuál es su enfoque de clase?</li>
+              <li>Un consejo para estudiantes.</li>
+              <li>Un logro que le haya dado orgullo.</li>
+            </ol>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <h3>Política editorial</h3>
+            <p class="muted">Tono respetuoso, datos verificables, consentimiento para publicar fotos y textos.</p>
+            <ul>
+              <li>Respeto y precisión.</li>
+              <li>Privacidad: publicar solo con autorización.</li>
+              <li>Lenguaje claro, técnico cuando corresponda.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <h3>Plantillas descargables</h3>
+            <p class="muted">Formato para reseñas, perfiles y entrevistas.</p>
+            <p><a href="#" onclick="descargarPlantilla()">Descargar plantilla (.docx)</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN SUMATE / FORMULARIO SIMPLIFICADO -->
+    <section id="sumate" aria-labelledby="h-sumate">
+      <h2 id="h-sumate">Sumate al proyecto</h2>
+      <div class="card">
+        <div class="body">
+          <form id="form" onsubmit="enviar(event)">
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 14px;">
+              <label>Tu nombre<input class="input" name="nombre" required /></label>
+              <label>Correo<input class="input" name="correo" type="email" required /></label>
+            </div>
+            <label style="display:block; margin-top:12px;">Docente propuesto<input class="input" name="docente" required /></label>
+            <label style="display:block; margin-top:12px;">Motivo de la nominación<textarea class="input" name="motivo" rows="4" required></textarea></label>
+            <button class="btn" type="submit" style="margin-top:12px;">Enviar propuesta</button>
+            <p id="ok" class="muted" style="display:none; margin-top:10px;">¡Gracias! Tu propuesta fue registrada (modo demo).</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="contacto" aria-labelledby="h-contacto">
+      <h2 id="h-contacto">Contacto</h2>
+      <div class="card"><div class="body">
+        <p>Correo institucional: <a href="mailto:extension@institucion.edu.py">extension@institucion.edu.py</a></p>
+        <p>Redes: <a href="#">Instagram</a> · <a href="#">Facebook</a></p>
+      </div></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Maestros que inspiran · Proyecto de extensión</div>
+  </footer>
+
+  <script>
+    // ====== Datos de ejemplo (editá este arreglo para cargar tus docentes) ======
+    const DOCENTES = [
+      {
+        nombre: "Marta Benítez",
+        area: "Lengua",
+        institucion: "Colegio Nuestra Señora del Schoenstatt",
+        iniciales: "MB",
+        resumen: "Docente de Lengua con 20 años de trayectoria. Enfoque en lectura comprensiva y expresión escrita.",
+        tags: ["Secundaria", "Lectura", "Escritura"],
+      },
+      {
+        nombre: "Carlos Ocampos",
+        area: "Ingeniería Ambiental",
+        institucion: "FCA - UNA",
+        iniciales: "CO",
+        resumen: "Ingeniero ambiental. Promueve el aprendizaje basado en proyectos y salidas de campo.",
+        tags: ["Universidad", "Campo", "Proyectos"],
+      },
+      {
+        nombre: "Ana Villalba",
+        area: "Historia",
+        institucion: "Colegio Nacional Asunción",
+        iniciales: "AV",
+        resumen: "Profesora de Historia. Metodología participativa y enfoque en fuentes primarias.",
+        tags: ["Secundaria", "Historia del Paraguay"],
+      },
+    ];
+
+    // ====== Render de tarjetas de docentes ======
+    const elLista = document.querySelector('#lista');
+    const inputQ = document.querySelector('#q');
+    const selectArea = document.querySelector('#area');
+
+    function render(lista) {
+      if (!lista.length) { elLista.innerHTML = `<div class="prof"><div class="avatar">🙂</div><div><strong>No se encontraron resultados</strong><p class="muted">Ajustá tu búsqueda o agregá docentes al arreglo DOCENTES.</p></div></div>`; return; }
+      elLista.innerHTML = lista.map(p => `
+        <div class="prof">
+          <div class="avatar" aria-hidden="true">${p.iniciales || p.nombre.split(' ').map(s=>s[0]).slice(0,2).join('')}</div>
+          <div>
+            <strong style="font-size:18px;">${p.nombre}</strong>
+            <div class="muted">${p.area} · ${p.institucion}</div>
+            <p style="margin:8px 0 0;">${p.resumen}</p>
+            <div class="tags">${(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filtrar() {
+      const q = inputQ.value.trim().toLowerCase();
+      const a = (selectArea.value || '').toLowerCase();
+      const res = DOCENTES.filter(p => {
+        const matchQ = !q || [p.nombre, p.area, p.institucion, (p.tags||[]).join(' ')].join(' ').toLowerCase().includes(q);
+        const matchA = !a || (p.area||'').toLowerCase() === a;
+        return matchQ && matchA;
+      });
+      render(res);
+    }
+
+    inputQ.addEventListener('input', filtrar);
+    selectArea.addEventListener('change', filtrar);
+
+    render(DOCENTES);
+
+    // ====== Form demo ======
+    function enviar(e){ e.preventDefault(); document.querySelector('#ok').style.display='block'; e.target.reset(); }
+    window.enviar = enviar;
+
+    // ====== Plantilla DOCX de ejemplo ======
+    async function descargarPlantilla(){
+      const contenido = `Plantilla de perfil docente\n\nNombre:\nÁrea:\nInstitución:\nTrayectoria (5-7 líneas):\nLogros destacados (3 puntos):\nConsejo para estudiantes (1-2 líneas):`;
+      const blob = new Blob([contenido], {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Plantilla_perfil_docente.docx'; a.click();
+      URL.revokeObjectURL(url);
+    }
+    window.descargarPlantilla = descargarPlantilla;
+
+    // Año automático
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!--
+  =====================
+  CÓMO EDITAR RÁPIDO
+  =====================
+  1) Cambiá los datos en el arreglo DOCENTES (arriba, en <script>). Agregá o quitá objetos.
+  2) Ajustá las opciones del <select id="area"> para coincidir con tus áreas reales.
+  3) Cambiá el título/hero y los textos fijos según tu institución.
+  4) Opcional: reemplazá el favicon y el emoji de marca por el escudo del colegio.
+  5) Para publicar: guardá este archivo como index.html y subilo a Netlify, GitHub Pages o compartilo por WhatsApp.
+
+  Accesibilidad: elementos semánticos, labels en formulario y contraste alto.
+  SEO básico: <title> y <meta name="description"> configurados.
+  Licencia sugerida: CC BY-NC-SA para textos e imágenes si corresponde.
+  -->
+</body>
+</html>
